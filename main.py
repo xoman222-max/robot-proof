@@ -21,6 +21,16 @@ LINE = (
 
 
 def main() -> None:
+    # Gate the line before writing: the sealed scorer only accepts
+    # UTF-8 text of 1 to 250 characters, and the judge only reads one
+    # sentence of at most 25 words.
+    if not 1 <= len(LINE) <= 250:
+        raise SystemExit(f"line is {len(LINE)} chars, outside 1-250")
+    if len(LINE.split()) > 25:
+        raise SystemExit(f"line is {len(LINE.split())} words, over 25")
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise SystemExit("line must be exactly one sentence")
+
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
